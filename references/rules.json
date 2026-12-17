@@ -1,0 +1,298 @@
+{
+  "version": "0.1.0",
+  "evidence_review_date": "2026-12-17",
+  "purpose": "仅定位需人工核查的线索。未核查、无法判断、提取错误与无已知矛盾必须区分。",
+  "rules": [
+    {
+      "id": "S01",
+      "question": "检验量与 P 值",
+      "method": "识别相邻 t、F、χ² 或 z 与 P，按统计量末位精度回算可行范围，与报告值或不等式比较",
+      "alternatives": "单双侧、自由度、校正、置换和非标准分布。邻近的校正词仅能部分识别",
+      "implementation": "已实现",
+      "reading": [
+        "https://cran.r-project.org/web/packages/statcheck/readme/README.html",
+        "https://inspect-sr.com/chapters/check_4_9.html"
+      ]
+    },
+    {
+      "id": "S02",
+      "question": "人数与占比",
+      "method": "对 k/n (x%) 用整数分子、分母计算百分比并允许末位舍入",
+      "alternatives": "缺失值、加权、事件率、不同分析人群",
+      "implementation": "已实现",
+      "reading": [
+        "https://inspect-sr.com/chapters/check_4_8.html",
+        "https://www.bmj.com/content/394/bmj-2026-100611"
+      ]
+    },
+    {
+      "id": "S03",
+      "question": "比值与区间",
+      "method": "查同一 OR、RR、HR 与明确标记的 95% CI，比较上下限顺序和点估计位置",
+      "alternatives": "不同模型、列错位、特殊自助法区间、单位混写",
+      "implementation": "已实现",
+      "reading": [
+        "https://inspect-sr.com/",
+        "https://inspect-sr.com/chapters/check_4_9.html"
+      ]
+    },
+    {
+      "id": "S04",
+      "question": "整数均数",
+      "method": "用户确认每人一个整数后，判断样本量乘均数的舍入区间是否含整数",
+      "alternatives": "非缺失人数、综合量表均值、加权、插补、连续测量",
+      "implementation": "手动触发",
+      "reading": [
+        "https://doi.org/10.1177/1948550616673876",
+        "https://inspect-sr.com/chapters/check_4_8.html"
+      ]
+    },
+    {
+      "id": "I01",
+      "question": "重复位图",
+      "method": "按解码后的像素摘要和尺寸分组，保留每个出现位置",
+      "alternatives": "同一对照、标识、版面裁切、勘误与版本复用",
+      "implementation": "已实现",
+      "reading": [
+        "https://www.nature.com/nature/editorial-policies/image-integrity",
+        "https://crosstalk.cell.com/blog/what-to-do-if-your-paper-is-flagged-in-image-screening",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6168979/"
+      ]
+    },
+    {
+      "id": "I02",
+      "question": "区域相似",
+      "method": "在不同位图间找局部特征，检验几何关系及配准后灰度和细节相关性，标注位置",
+      "alternatives": "放大图、同一视野多通道、共同背景、图表模板。低纹理可能漏查",
+      "implementation": "已实现",
+      "reading": [
+        "https://hms-idac.github.io/ImageForensics/",
+        "https://www.nature.com/nature/editorial-policies/image-integrity",
+        "https://crosstalk.cell.com/blog/what-to-do-if-your-paper-is-flagged-in-image-screening"
+      ]
+    },
+    {
+      "id": "T01",
+      "question": "跨文逐字重合",
+      "method": "多份本地输入间比较归一化后的连续长片段，展示来源与节选",
+      "alternatives": "标准方法、授权引用、预印本及同一研究的不同版本",
+      "implementation": "已实现",
+      "reading": [
+        "https://www.crossref.org/documentation/similarity-check/similarity-report-understand",
+        "https://www.icmje.org/recommendations/browse/publishing-and-editorial-issues/overlapping-publications.html"
+      ]
+    },
+    {
+      "id": "R01",
+      "question": "DOI 索引",
+      "method": "提取、去重、保留 DOI 和出现页，包含正文与本篇 DOI",
+      "alternatives": "换行、特殊符号、无 DOI 文献、重复页眉",
+      "implementation": "仅索引",
+      "reading": [
+        "https://www.crossref.org/publications/guide-metadata-research-integrity/",
+        "https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html"
+      ]
+    },
+    {
+      "id": "R02",
+      "question": "出版通知",
+      "method": "查 Crossref 双向关系，记录类型、日期、关联 DOI 与来源",
+      "alternatives": "更正、关注声明、撤稿、恢复发表的含义不同。原文和通知要区分",
+      "implementation": "可选联网",
+      "reading": [
+        "https://www.nlm.nih.gov/bsd/policy/errata.html",
+        "https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/"
+      ]
+    },
+    {
+      "id": "D01",
+      "question": "人数守恒",
+      "method": "逐组核对筛选、随机、排除、失访、纳入分析的流向，保留每步分母",
+      "alternatives": "意向治疗集与符合方案集不同，失访仍可能进入插补分析",
+      "implementation": "人工核查",
+      "reading": [
+        "https://www.bmj.com/content/389/bmj-2024-081124",
+        "https://inspect-sr.com/"
+      ]
+    },
+    {
+      "id": "D02",
+      "question": "随访时间",
+      "method": "末例入组日加预定随访期，与数据截止日和“全部完成”的声明对照",
+      "alternatives": "删失、中期分析、回顾性病历、滚动入组、日期精度",
+      "implementation": "人工核查",
+      "reading": [
+        "https://inspect-sr.com/chapters/check_2_3.html",
+        "https://inspect-sr.com/"
+      ]
+    },
+    {
+      "id": "D03",
+      "question": "原始记录复用",
+      "method": "有权限时在去标识记录中查不应重复的多变量轨迹、时间和来源编号，再核对入组日志",
+      "alternatives": "合法重复测量、成对设计、聚类、离散量表、脱敏处理",
+      "implementation": "需原始数据",
+      "reading": [
+        "https://publicationethics.org/files/u2/All_flowcharts.pdf",
+        "https://inspect-sr.com/"
+      ]
+    },
+    {
+      "id": "D04",
+      "question": "分析复现",
+      "method": "对齐数据版本、排除清单、代码、软件环境与随机种子，复算主要结局",
+      "alternatives": "随机误差、版本差异、数据访问限制和代码错误",
+      "implementation": "需分析材料",
+      "reading": [
+        "https://www.thelancet.com/article/S0140673620319589/pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7274164/",
+        "https://jamanetwork.com/journals/jama/fullarticle/2764685"
+      ]
+    },
+    {
+      "id": "I03",
+      "question": "未说明的拼接",
+      "method": "把疑似边界、条带顺序与未裁切扫描图对齐，逐条读图注",
+      "alternatives": "已分隔且标明的泳道重排、合法拼版、压缩或扫描痕迹",
+      "implementation": "人工核查",
+      "reading": [
+        "https://research-figure-guide.nature.com/figures/image-integrity/",
+        "https://rupress.org/jcb/pages/editorial-policies"
+      ]
+    },
+    {
+      "id": "I04",
+      "question": "局部信号改变",
+      "method": "用原图、展示图和处理记录核查是否增加、删除或掩盖影响结论的信号",
+      "alternatives": "全图统一调整、合理的通道处理、曝光差异和插图说明",
+      "implementation": "需原始图像",
+      "reading": [
+        "https://rupress.org/jcb/pages/editorial-policies",
+        "https://rupress.org/jcb/article/166/1/11/34064/",
+        "https://ori.hhs.gov/content/case-summary-ke-chen-yeh"
+      ]
+    },
+    {
+      "id": "P01",
+      "question": "试验登记",
+      "method": "对适用试验，核首次提交登记日期和首位受试者同意入组时间，留存版本",
+      "alternatives": "首次公开晚于提交，观察性研究不适用相同要求",
+      "implementation": "人工核查",
+      "reading": [
+        "https://www.icmje.org/recommendations/browse/publishing-and-editorial-issues/clinical-trial-registration.html",
+        "https://inspect-sr.com/chapters/check_2_3.html"
+      ]
+    },
+    {
+      "id": "P02",
+      "question": "选择性报告",
+      "method": "核对招募前的主要终点、时间窗、人群与分析计划，列出新增、删去、降级项目",
+      "alternatives": "有记录的修订、盲态变更、清楚标注的探索分析。报告偏倚需单列",
+      "implementation": "人工核查",
+      "reading": [
+        "https://www.bmj.com/content/389/bmj-2024-081124",
+        "https://journals.plos.org/plosbiology/article?id=10.1371%2Fjournal.pbio.1002106",
+        "https://www.cos.io/initiatives/prereg-more-information"
+      ]
+    },
+    {
+      "id": "P03",
+      "question": "研究身份",
+      "method": "逐项核对登记号、研究地点、干预、纳排标准、研究日期",
+      "alternatives": "招募不足、机构更名、多中心及平台试验",
+      "implementation": "人工核查",
+      "reading": [
+        "https://inspect-sr.com/chapters/check_2_3.html"
+      ]
+    },
+    {
+      "id": "R03",
+      "question": "引文身份",
+      "method": "对 DOI、PMID、题名、作者、刊名和年份做多字段匹配，有冲突时回查出版社",
+      "alternatives": "在线首发年、译名、预印本、多版本、不同注册机构",
+      "implementation": "人工核查",
+      "reading": [
+        "https://www.crossref.org/publications/guide-metadata-research-integrity/",
+        "https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html"
+      ]
+    },
+    {
+      "id": "R04",
+      "question": "引文支持度",
+      "method": "从引用句提取人群、比较、结局、效应方向，定位来源原文的结果及限定语",
+      "alternatives": "间接引文、批判性讨论、只取得摘要时证据不全",
+      "implementation": "人工核查",
+      "reading": [
+        "https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html",
+        "https://www.nlm.nih.gov/bsd/policy/errata.html"
+      ]
+    },
+    {
+      "id": "T02",
+      "question": "重复发表",
+      "method": "跨文对齐数据来源、中心、时间窗、样本量、表格向量和结局，检查互引",
+      "alternatives": "同一队列不同研究问题、扩展随访、会议摘要与全文",
+      "implementation": "人工核查",
+      "reading": [
+        "https://www.icmje.org/recommendations/browse/publishing-and-editorial-issues/overlapping-publications.html",
+        "https://rupress.org/jcb/pages/editorial-policies"
+      ]
+    },
+    {
+      "id": "T03",
+      "question": "论文工厂",
+      "method": "跨团队查罕见错误、重复图像、模板段落和与项目不符的数据说明，共同出现时复核来源",
+      "alternatives": "公共数据库、软件默认输出、通用写法或机构共享平台",
+      "implementation": "需跨稿证据",
+      "reading": [
+        "https://www.nature.com/articles/d41586-025-00212-1",
+        "https://www.bmj.com/content/392/bmj-2025-087581.long",
+        "https://stm-assoc.org/what-we-do/strategic-areas/research-integrity/integrity-hub/"
+      ]
+    },
+    {
+      "id": "G01",
+      "question": "伦理审批",
+      "method": "对照研究内容、实施地点、时间及审批范围，由获授权人员核验批件",
+      "alternatives": "统一伦理审批、豁免、既有数据二次利用、编号格式差异",
+      "implementation": "需机构核验",
+      "reading": [
+        "https://most.gov.cn/xxgk/xinxifenlei/fdzdgknr/fgzc/gfxwj/gfxwj2022/202209/t20220907_182313.html",
+        "https://inspect-sr.com/"
+      ]
+    },
+    {
+      "id": "G02",
+      "question": "不当署名",
+      "method": "检查作者贡献、版本变化、作者确认和数据接触声明，核对是否有未授权改动",
+      "alternatives": "合作组署名、经批准的更名或贡献变化",
+      "implementation": "需投稿记录",
+      "reading": [
+        "https://most.gov.cn/xxgk/xinxifenlei/fdzdgknr/fgzc/gfxwj/gfxwj2022/202209/t20220907_182313.html",
+        "https://publicationethics.org/files/publication-process-manipulation-cope-flowchart.pdf"
+      ]
+    },
+    {
+      "id": "G03",
+      "question": "虚假同行评议",
+      "method": "编辑部追踪评审人身份、推荐与分配过程、跨稿异常相同的评语及关联证据",
+      "alternatives": "仅审稿快、使用个人邮箱或固定评语模板均不足以定性",
+      "implementation": "需编辑记录",
+      "reading": [
+        "https://publicationethics.org/files/publication-process-manipulation-cope-flowchart.pdf",
+        "https://www.nature.com/articles/d41586-025-00212-1"
+      ]
+    },
+    {
+      "id": "G04",
+      "question": "引用操纵",
+      "method": "核对不相关引文是否集中新增、是否有强制引用的书面要求",
+      "alternatives": "正常领域自引、综述集中引用、小领域作者圈",
+      "implementation": "需跨稿或通信证据",
+      "reading": [
+        "https://doi.org/10.24318/cope.2019.3.1",
+        "https://most.gov.cn/xxgk/xinxifenlei/fdzdgknr/fgzc/gfxwj/gfxwj2022/202209/t20220907_182313.html"
+      ]
+    }
+  ]
+}

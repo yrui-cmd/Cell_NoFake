@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cell_NoFake"
+  short_description: "核查论文造假可能性，逐条定位统计、图像、数据与引文中的全部可疑之处"
+  default_prompt: "用 $cell-nofake 检查这篇论文，只输出造假可能性和全部可疑位置及证据。"
